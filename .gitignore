@@ -1,0 +1,17 @@
+# Local configuration and credentials
+config.json
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Logs, backups, and local caches
+*.log
+*.bak
+*.db
+*.sqlite
+cache/

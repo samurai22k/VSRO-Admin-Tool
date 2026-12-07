@@ -1,0 +1,72 @@
+================================================================================
+vSRO Server Suite — Administration Console
+User Instructions & Operational Guide
+Copyright (c) Omar Hamada | WhatsApp & Telegram: +79956812813
+================================================================================
+
+1. LAUNCHING THE APPLICATION
+--------------------------------------------------------------------------------
+- Start SQL Server and make sure SRO_VT_ACCOUNT, SRO_VT_SHARD, and
+  SRO_VT_SHARDLOG are online.
+- Run "Launch Admin Tool.bat" (or run "python app.py" from this folder).
+- The first load builds cache\db_cache.json from SQL Server. Subsequent starts
+  load immediately from disk cache.
+
+2. CONFIGURING DATABASE & LIVE GM BRIDGE
+--------------------------------------------------------------------------------
+- Click "Server & DB Settings" in the top toolbar.
+- Verify SQL Server instance (for example: .\VSRO_TESTIN), database names, and
+  authentication mode (Windows Integrated Security or SQL Login).
+- For Live GM features (Live Teleport, GM Console, Live Notices, Live Chat):
+  1) Enter Gateway Host (default 127.0.0.1), Port (15779), Locale (22), and
+     Client Version.
+  2) Enter a GM account username/password and GM character name (for example:
+     gmbridge / AdminBridge).
+  3) Click "Test Live Bridge" while GatewayServer, AgentServer, and
+     SR_GameServer are running.
+  4) Click Save.
+
+3. DAILY WORKFLOW & IMPORTANT RULES
+--------------------------------------------------------------------------------
+[A] Editing Offline Characters Only (Gold, Silk, Items, Skills, Appearance)
+    - Always ask the player to log out first, or click Kick in the Characters
+      tab, before modifying DB values.
+    - If a player stays online during a DB edit, SR_GameServer will overwrite
+      the database with its in-memory snapshot when they log out.
+
+[B] Using Live GM Console & Chat
+    - Live commands work while players are online in-game.
+    - Supported operations include:
+      * Teleporting / Moving to user / Recalling users or guilds
+      * Spawning items (/MAKEITEM) and monsters (/LOADMONSTER)
+      * Sending global notices and GM chat
+      * Adjusting world time, invisible/invincible state, siege & event flags
+
+[C] Adding Items, Cloning NPCs, and Item Mall (F10) Changes
+    - Changes to _RefObjCommon, _RefObjItem, _RefPackageItem, or Mall tabs
+      require a server restart (SR_ShardManager + SR_GameServer) AND client
+      Media.pk2 synchronization so the client displays the new items properly.
+    - Always close sro_client.exe before patching Media.pk2.
+
+[D] Refreshing Data & Backups
+    - Press F5 to reload live accounts/characters/guilds from SQL.
+    - Press Ctrl+F5 to rebuild the full item & magic option cache after DB edits.
+    - Use the "Server, Backups & Logs" tab to create full SQL .bak backups
+      before making major database changes.
+
+4. TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- Database connection fails:
+  Check SQL Server service status and instance name in "Server & DB Settings".
+- Live GM Bridge fails to connect:
+  Confirm Replace.Certification, GatewayServer, AgentServer, and SR_GameServer
+  are all running and initialized, and verify the GM account credentials.
+- Client crashes after syncing Media.pk2:
+  Restore one of the automatic Media.pk2.bak_* backups in the client folder
+  and check that every SN_* string referenced by your items/skills exists in
+  the client textdata files.
+
+================================================================================
+Copyright (c) Omar Hamada
+WhatsApp & Telegram: +79956812813
+================================================================================
